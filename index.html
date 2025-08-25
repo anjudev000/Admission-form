@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+            
+        }
+        .hidden{
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>student admission form</h2>
+
+    <form id="admissionForm">
+        <label>FullName</label>
+        <input type="text" id="fullName">
+        <p id="nameError" class="error"></p>
+        <label>email</label>
+        <input type="email" id="email">
+        <p id="emailError" class="error"></p>
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+        <p id="dobError" class="error"></p>
+        <button type="submit" id="btn">Submit</button>
+        <div id="successMessage" class="success hidden">
+            <p>Form submitted successfully!!!</p>
+        </div>
+    </form>
+
+    <script>
+        const admissionForm = document.getElementById("admissionForm");
+        const nameInput = document.getElementById("fullName");
+        const emailInput = document.getElementById("email");
+        const dateInput = document.getElementById("dob");
+        const submitButton = document.getElementById("btn");
+        //error part
+        const nameError = document.getElementById("nameError");
+        const emailError = document.getElementById("emailError");
+        const doberror = document.getElementById("dobError");
+
+        //success part
+        const success = document.getElementById("successMessage");
+
+        submitButton.addEventListener("click", function (event) {
+            event.preventDefault();
+            if (validateForm()) {
+                console.log("form is submitted");
+                success.classList.remove("hidden");
+
+            } else {
+                console.log("form is not submitted");
+            }
+        })
+
+        function validateForm() {
+            let isValid = true;
+            //fullname validation
+            if (nameInput.value.trim() === '') {
+                //alert("please give your name");
+                nameError.textContent = "please enter your name";
+                isValid = false;
+            }
+            //email validation
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (emailInput.value.trim() === '') {
+                //alert("please enter your email");
+                emailError.textContent = 'please enter your email';
+                isValid = false;
+            } else if (!emailRegex.test(emailInput.value.trim())) {
+                //alert("please enter a valid email address");
+                emailError.textContent = 'enter a valid email address';
+                isValid = false;
+            }
+            //date of birth validation
+
+            if (dateInput.value === '') {
+                //alert("choose your dob");
+                doberror.textContent = "choose your date of birth"
+                isValid = false;
+            } else {
+                const selectedDate = new Date(dateInput.value);
+                console.log(selectedDate);
+
+                const today = new Date();
+                console.log(today);
+
+                if (selectedDate > today) {
+                    //alert("date of birth cannot be in future!!!!");
+                    doberror.textContent = "date of birth cannot be in future";
+                    isValid = false;
+                }
+            }
+            return isValid;
+        }
+
+    </script>
+</body>
+
+</html>
